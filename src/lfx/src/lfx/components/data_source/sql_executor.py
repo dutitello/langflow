@@ -33,7 +33,11 @@ class SQLComponent(ComponentWithCache):
                 cached_db = self._shared_component_cache.get(self.database_url)
                 if not isinstance(cached_db, CacheMiss):
                     self.db = cached_db
-                    return
+                    try: 
+                        self.db.run('SELECT 1', include_columns=self.include_columns)
+                        return 
+                    except:
+                        pass 
                 self.log("Connecting to database")
             try:
                 self.db = SQLDatabase.from_uri(self.database_url)
